@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nest Technologies — Product Engineering Studio (Media Model)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">Nest<span>.</span></a>
+    <nav class="links" id="navLinks">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact" class="cta-link">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline poster="https://picsum.photos/id/180/1600/900">
+    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Product Engineering Studio</p>
+    <h1>Building products with purpose,<br><em>engineered to last.</em></h1>
+    <p class="hero-sub">We combine product strategy, thoughtful design, and modern engineering to build software that solves real business problems — not just ship features.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">View our work</a>
+      <a href="#philosophy" class="btn btn-ghost">Our approach</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section class="section" id="philosophy">
+  <div class="section-inner narrow">
+    <p class="tag">Our Philosophy</p>
+    <h2>More than code.</h2>
+    <p class="lead">We believe successful products are built on more than code. Every great digital product begins with understanding the people who use it, defining the right strategy, designing intuitive experiences, and engineering systems that can grow with the business.</p>
+  </div>
+  <div class="philosophy-media">
+    <img src="https://picsum.photos/id/60/900/600" alt="Team collaborating on a whiteboard" loading="lazy">
+    <img src="https://picsum.photos/id/1/900/600" alt="Engineer reviewing code on dual monitors" loading="lazy">
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-inner">
+    <p class="tag">What We Build</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="num">01</span>
+        <h3>Product Strategy</h3>
+        <p>Helping founders validate ideas, define roadmaps, and transform concepts into products users genuinely need.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">02</span>
+        <h3>UI / UX Design</h3>
+        <p>Designing clean, intuitive, and accessible experiences that balance business goals with usability.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">03</span>
+        <h3>Web Application Development</h3>
+        <p>Building modern, secure, and scalable web applications using industry-standard practices.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">04</span>
+        <h3>Mobile Application Development</h3>
+        <p>Developing high-performance cross-platform apps with seamless iOS and Android experiences.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">05</span>
+        <h3>Backend &amp; Cloud Engineering</h3>
+        <p>Designing secure APIs, authentication, cloud infrastructure, and integrations that scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section work" id="work">
+  <div class="section-inner">
+    <p class="tag">Work</p>
+    <h2>Products &amp; systems we've built.</h2>
+
+    <div class="work-list">
+      <article class="work-item">
+        <div class="work-media">
+          <img src="https://picsum.photos/id/26/1000/700" alt="MomFlex app preview" loading="lazy">
+          <button class="play-btn" data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" aria-label="Play demo video">▶</button>
+        </div>
+        <div class="work-info">
+          <span class="work-index">01</span>
+          <h3>MomFlex</h3>
+          <p>A comprehensive digital platform empowering parents through financial assistance, wellness tools, and community engagement.</p>
+          <div class="chips">
+            <span>FinTech</span><span>Flutter</span><span>Supabase</span><span>Stripe</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item reverse">
+        <div class="work-media">
+          <img src="https://picsum.photos/id/48/1000/700" alt="My Trade Pal app preview" loading="lazy">
+          <button class="play-btn" data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" aria-label="Play demo video">▶</button>
+        </div>
+        <div class="work-info">
+          <span class="work-index">02</span>
+          <h3>My Trade Pal</h3>
+          <p>A modern marketplace platform on mobile and web, connecting buyers and sellers through a streamlined experience.</p>
+          <div class="chips">
+            <span>Marketplace</span><span>Flutter</span><span>PostgreSQL</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-media">
+          <img src="https://picsum.photos/id/292/1000/700" alt="Mealmakers app preview" loading="lazy">
+          <button class="play-btn" data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" aria-label="Play demo video">▶</button>
+        </div>
+        <div class="work-info">
+          <span class="work-index">03</span>
+          <h3>Mealmakers</h3>
+          <p>A digital platform that simplifies meal planning and food-related services through an intuitive experience.</p>
+          <div class="chips">
+            <span>Food &amp; Lifestyle</span><span>FlutterFlow</span><span>Supabase</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stack">
+  <div class="section-inner narrow">
+    <p class="tag">Technology Stack</p>
+    <h2>Tools we build with.</h2>
+    <div class="stack-grid">
+      <div><h4>Frontend</h4><p>Flutter · FlutterFlow · Next.js</p></div>
+      <div><h4>Backend</h4><p>Node.js · Supabase · PostgreSQL</p></div>
+      <div><h4>Cloud</h4><p>Firebase · Google Cloud</p></div>
+      <div><h4>Payments</h4><p>Stripe</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="insights">
+  <div class="section-inner">
+    <p class="tag">Insights</p>
+    <h2>Thinking in public.</h2>
+    <div class="insights-grid">
+      <a class="insight-card" href="#">
+        <img src="https://picsum.photos/id/119/700/450" alt="Article cover" loading="lazy">
+        <div class="insight-body">
+          <span class="meta">March 2026 · 9 min read</span>
+          <h3>Why Most MVPs Fail Before Launch</h3>
+          <p>Building an MVP isn't about building less — it's about validating the right assumptions.</p>
+        </div>
+      </a>
+      <a class="insight-card" href="#">
+        <img src="https://picsum.photos/id/160/700/450" alt="Article cover" loading="lazy">
+        <div class="insight-body">
+          <span class="meta">February 2026 · 8 min read</span>
+          <h3>FlutterFlow for Startups</h3>
+          <p>Understanding where FlutterFlow fits — and where custom engineering becomes necessary.</p>
+        </div>
+      </a>
+      <a class="insight-card" href="#">
+        <img src="https://picsum.photos/id/201/700/450" alt="Article cover" loading="lazy">
+        <div class="insight-body">
+          <span class="meta">January 2026 · 8 min read</span>
+          <h3>Scalable Products with FlutterFlow &amp; Supabase</h3>
+          <p>How combining FlutterFlow with Supabase creates a powerful foundation for startups.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="section-inner narrow">
+    <p class="tag">Let's Work Together</p>
+    <h2>Building something ambitious?<br>We should talk.</h2>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+      </div>
+      <div class="form-row">
+        <input type="text" placeholder="Company (Optional)">
+        <input type="text" placeholder="Project Budget (Optional)">
+      </div>
+      <textarea placeholder="Message" rows="5" required></textarea>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="section-inner footer-grid">
+    <div>
+      <a href="#" class="logo">Nest<span>.</span></a>
+      <p>A product engineering studio helping startups and businesses build scalable digital products.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#work">Work</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+  <div class="section-inner footer-bottom">
+    <p>© 2026 Nest Technologies. Media used is placeholder/demo content only.</p>
+  </div>
+</footer>
+
+<div class="video-modal" id="videoModal">
+  <div class="video-modal-inner">
+    <button class="video-close" id="videoClose">✕</button>
+    <video id="modalVideo" controls></video>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -10,6 +10,11 @@
 </head>
 <body>
 
+<div class="theme-switcher" aria-label="Theme controls">
+  <button class="theme-button active" id="themeLight" aria-label="Light mode">☀</button>
+  <button class="theme-button" id="themeDark" aria-label="Dark mode">☾</button>
+</div>
+
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="#" class="logo">Nest<span>.</span></a>
@@ -94,180 +99,56 @@
 <section class="section work" id="work">
   <div class="section-inner">
     <p class="tag">Work</p>
-    <h2>Products &amp; systems we've built.</h2>
+    <div class="section-heading-row">
+      <div>
+        <h2>Products &amp; systems we've built.</h2>
+      </div>
+      <a class="btn btn-ghost" href="#contact">Plan a new build</a>
+    </div>
 
-    <div class="work-list">
-      <article class="work-item">
-        <div class="slider" data-interval="4200">
-          <div class="slider-track">
-            <div class="slide active" style="background-image:url(media/momflex/momflex_splash.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Welcome</span>
-                <h4>The ultimate village app</h4>
-                <p>A soft, reassuring splash screen frames MomFlex as a support network first — before any form or feature.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/momflex/momflex_feed.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Community Feed</span>
-                <h4>A feed built for connection</h4>
-                <p>Parents scroll a shared feed of stories and updates from others navigating the same stage of life.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/momflex/momflex_dashboard.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Assistance Dashboard</span>
-                <h4>Aid, organized by category</h4>
-                <p>Home, childcare, business, legal, and financial assistance are each one tap away from a single dashboard.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/momflex/momflex_forums.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Forums</span>
-                <h4>Advice, sorted by topic</h4>
-                <p>Budgeting, childcare, grants, groceries, legal consultation, and rent — real questions from real parents.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/momflex/momflex_events.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Events</span>
-                <h4>Community, in person too</h4>
-                <p>From moms' retreats to local meetups, MomFlex turns online support into scheduled real-world gatherings.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/momflex/momflex_stripe.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Payments</span>
-                <h4>Funding, made accountable</h4>
-                <p>A connected Stripe account keeps assistance payouts transparent and trackable for every family.</p>
-              </div>
-            </div>
-          </div>
-          <div class="slider-dots"></div>
+    <div class="work-list compact-work-list">
+      <article class="work-preview-card">
+        <div class="work-preview-media">
+          <img src="media/momflex/momflex_splash.jpg" alt="MomFlex visual" loading="lazy">
         </div>
-        <div class="work-info">
+        <div class="work-preview-content">
           <span class="work-index">01</span>
           <h3>MomFlex</h3>
-          <p>A comprehensive digital platform empowering parents through financial assistance, wellness tools, and community engagement.</p>
+          <p>A parent-first support platform for financial assistance, local community, and practical care services.</p>
           <div class="chips">
             <span>FinTech</span><span>Flutter</span><span>Supabase</span><span>Stripe</span>
           </div>
+          <a class="read-link" href="momflex.html">View case study <span>→</span></a>
         </div>
       </article>
 
-      <article class="work-item reverse">
-        <div class="slider" data-interval="4200">
-          <div class="slider-track">
-            <div class="slide active" style="background-image:url(media/tradepal/tradepal_splash.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Welcome</span>
-                <h4>Your trusted trades network</h4>
-                <p>A clean, confident splash screen introduces My Trade Pal as the simple way to find skilled, vetted tradespeople.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/tradepal/tradepal_onboarding.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Onboarding</span>
-                <h4>Find verified professionals</h4>
-                <p>Smart matching connects homeowners with carefully vetted tradespeople so every job starts with confidence.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/tradepal/tradepal_browse.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Browse Jobs</span>
-                <h4>Local work, laid out clearly</h4>
-                <p>Tradespeople browse premium local contracts and export their portfolio, all in one searchable list.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/tradepal/tradepal_dashboard.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Dashboard</span>
-                <h4>A job board that stays current</h4>
-                <p>Active jobs and incoming responses are tracked from one home dashboard, updated as the work moves.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/tradepal/tradepal_proposal.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Proposals</span>
-                <h4>Quotes, structured and fast</h4>
-                <p>Tradespeople submit a structured proposal with quote and timeline directly against the job details.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/tradepal/tradepal_payments.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Payments</span>
-                <h4>Payouts you can rely on</h4>
-                <p>A connected Stripe account keeps earnings, payout history, and account status visible at a glance.</p>
-              </div>
-            </div>
-          </div>
-          <div class="slider-dots"></div>
+      <article class="work-preview-card">
+        <div class="work-preview-media">
+          <img src="media/tradepal/tradepal_splash.jpg" alt="My Trade Pal visual" loading="lazy">
         </div>
-        <div class="work-info">
+        <div class="work-preview-content">
           <span class="work-index">02</span>
           <h3>My Trade Pal</h3>
-          <p>A modern marketplace platform on mobile and web, connecting buyers and sellers through a streamlined experience.</p>
+          <p>A service marketplace that connects customers with skilled tradespeople, quotes, and job visibility.</p>
           <div class="chips">
             <span>Marketplace</span><span>Flutter</span><span>PostgreSQL</span>
           </div>
+          <a class="read-link" href="tradepal.html">View case study <span>→</span></a>
         </div>
       </article>
 
-      <article class="work-item">
-        <div class="slider" data-interval="4200">
-          <div class="slider-track">
-            <div class="slide active" style="background-image:url(media/mealmakers/onboarding_flavors.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Onboarding</span>
-                <h4>New flavors, close to you</h4>
-                <p>A warm, illustrated welcome screen sets the tone before signup, promising home-cooked meals from people nearby.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/mealmakers/home_discover.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Home Feed</span>
-                <h4>Meals picked for your taste</h4>
-                <p>The home feed adapts to what a diner likes, surfacing nearby chef-made dishes in a clean, scannable layout.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/mealmakers/foodie_chef_split.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Two-Sided Marketplace</span>
-                <h4>One app, two roles</h4>
-                <p>People choose their path on entry — continue as a Foodie to order meals, or as a Chef to start selling them.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/mealmakers/chef_dashboard.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Chef Dashboard</span>
-                <h4>Orders, managed in real time</h4>
-                <p>Chefs see incoming orders on a dedicated sales dashboard, accepting or declining each one directly from the queue.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/mealmakers/basket_checkout.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Basket &amp; Checkout</span>
-                <h4>Simple, itemized ordering</h4>
-                <p>A clear basket totals every item and quantity before a single confirm-order action closes the sale.</p>
-              </div>
-            </div>
-            <div class="slide" style="background-image:url(media/mealmakers/order_confirmed.jpg)">
-              <div class="slide-text">
-                <span class="slide-eyebrow">Confirmation</span>
-                <h4>A reassuring close to the loop</h4>
-                <p>Once submitted, a calm confirmation screen lets diners jump straight into tracking their order's status.</p>
-              </div>
-            </div>
-          </div>
-          <div class="slider-dots"></div>
+      <article class="work-preview-card">
+        <div class="work-preview-media">
+          <img src="media/mealmakers/home_discover.jpg" alt="Mealmakers visual" loading="lazy">
         </div>
-        <div class="work-info">
+        <div class="work-preview-content">
           <span class="work-index">03</span>
           <h3>Mealmakers</h3>
-          <p>A two-sided food marketplace app connecting home cooks with nearby diners — order meals as a Foodie, or manage sales as a Chef.</p>
+          <p>A local home-cooking marketplace that lets diners discover dishes and chefs manage orders.</p>
           <div class="chips">
             <span>Food &amp; Lifestyle</span><span>FlutterFlow</span><span>Supabase</span>
           </div>
+          <a class="read-link" href="mealmakers.html">View case study <span>→</span></a>
         </div>
       </article>
     </div>

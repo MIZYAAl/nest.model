@@ -1,101 +1,154 @@
-// Mobile nav toggle
-const burger = document.getElementById('burger');
-const navLinks = document.getElementById('navLinks');
+const root = document.documentElement;
 
-burger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
+const initTheme = () => {
+  const lightBtn = document.getElementById('themeLight');
+  const darkBtn = document.getElementById('themeDark');
 
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
-});
+  if (!lightBtn || !darkBtn) return;
 
-// Video modal (still used by MomFlex / My Trade Pal demo play buttons)
-const modal = document.getElementById('videoModal');
-const modalVideo = document.getElementById('modalVideo');
-const videoClose = document.getElementById('videoClose');
+  const savedMode = localStorage.getItem('nest-theme') || 'light';
 
-document.querySelectorAll('.play-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const src = btn.getAttribute('data-video');
-    modalVideo.src = src;
-    modal.classList.add('open');
-    modalVideo.play();
+  const applyTheme = (mode) => {
+    const isDark = mode === 'dark';
+    document.body.classList.toggle('dark-mode', isDark);
+    lightBtn.classList.toggle('active', !isDark);
+    darkBtn.classList.toggle('active', isDark);
+  };
+
+  applyTheme(savedMode);
+
+  lightBtn.addEventListener('click', () => {
+    applyTheme('light');
+    localStorage.setItem('nest-theme', 'light');
   });
-});
 
-function closeModal() {
-  modal.classList.remove('open');
-  modalVideo.pause();
-  modalVideo.src = '';
-}
-
-videoClose.addEventListener('click', closeModal);
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) closeModal();
-});
-
-// Auto-advancing project media sliders (image + overlaid text per slide)
-document.querySelectorAll('.slider').forEach(slider => {
-  const slides = Array.from(slider.querySelectorAll('.slide'));
-  const dotsWrap = slider.querySelector('.slider-dots');
-  const interval = parseInt(slider.getAttribute('data-interval'), 10) || 4000;
-  let current = 0;
-  let timer = null;
-
-  slides.forEach((_, i) => {
-    const dot = document.createElement('span');
-    if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(dot);
+  darkBtn.addEventListener('click', () => {
+    applyTheme('dark');
+    localStorage.setItem('nest-theme', 'dark');
   });
-  const dots = Array.from(dotsWrap.children);
+};
 
-  function goTo(index) {
-    slides[current].classList.remove('active');
-    dots[current].classList.remove('active');
-    current = index;
-    slides[current].classList.add('active');
-    dots[current].classList.add('active');
-  }
+const initBurger = () => {
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
 
-  function next() {
-    goTo((current + 1) % slides.length);
-  }
+  if (!burger || !navLinks) return;
 
-  function start() {
-    timer = setInterval(next, interval);
-  }
-  function stop() {
-    clearInterval(timer);
-  }
+  burger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    burger.classList.toggle('open');
+  });
+};
 
-  start();
-  slider.addEventListener('mouseenter', stop);
-  slider.addEventListener('mouseleave', start);
-});
+const initSliders = () => {
+  const sliders = document.querySelectorAll('[class*="slider"]');
 
-// Demo-only contact form (no backend wired up in this model)
-document.getElementById('contactForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  alert('This is a model page — the send button is not wired to an email service yet.');
-});
+  sliders.forEach((slider) => {
+    const slides = slider.querySelectorAll(':scope > .slider-track > .slide');
+    const dotsWrap = slider.querySelector(':scope > .slider-dots');
 
-// Simple scroll-reveal for sections
-const revealTargets = document.querySelectorAll('.section');
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = 1;
-      entry.target.style.transform = 'translateY(0)';
-      io.unobserve(entry.target);
+    if (slides.length === 0) return;
+
+    let activeIndex = 0;
+
+    if (dotsWrap) {
+      slides.forEach((_, index) => {
+        const dot = document.createElement('span');
+        if (index === 0) dot.classList.add('active');
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    const dots = Array.from(slider.querySelectorAll(':scope > .slider-dots > span'));
+
+    const goToSlide = (index) => {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    };
+
+    const intervalValue = Number(slider.dataset.interval || 4200);
+
+    if (slides.length > 1) {
+      setInterval(() => {
+        activeIndex = (activeIndex + 1) % slides.length;
+        goToSlide(activeIndex);
+      }, intervalValue);
     }
   });
-}, { threshold: 0.1 });
+};
 
-revealTargets.forEach(section => {
-  section.style.opacity = 0;
-  section.style.transform = 'translateY(24px)';
-  section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-  io.observe(section);
+const initVideoModal = () => {
+  const playButtons = document.querySelectorAll('[data-video]');
+  const modal = document.getElementById('videoModal');
+  const close = document.getElementById('videoClose');
+  const video = document.getElementById('modalVideo');
+
+  if (!modal || !video || !playButtons.length) return;
+
+  playButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const src = button.getAttribute('data-video');
+
+      if (src) {
+        video.setAttribute('src', src);
+      }
+
+      modal.classList.add('open');
+      video.play();
+    });
+  });
+
+  if (close) {
+    close.addEventListener('click', () => {
+      modal.classList.remove('open');
+      if (!video.paused) {
+        video.pause();
+      }
+      video.removeAttribute('src');
+    });
+  }
+
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      modal.classList.remove('open');
+      if (!video.paused) {
+        video.pause();
+      }
+      video.removeAttribute('src');
+    }
+  });
+};
+
+const initContactForm = () => {
+  const form = document.getElementById('contactForm');
+
+  if (!form) return;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+
+    if (button) {
+      const originalText = button.textContent;
+      button.textContent = 'Thanks — we will reach out soon.';
+
+      window.setTimeout(() => {
+        button.textContent = originalText;
+        form.reset();
+      }, 1800);
+    }
+  });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initBurger();
+  initSliders();
+  initVideoModal();
+  initContactForm();
 });
